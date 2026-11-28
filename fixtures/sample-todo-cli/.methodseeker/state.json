@@ -1,0 +1,188 @@
+{
+  "version": 1,
+  "project": "Habit CLI",
+  "brief": {
+    "project": "Habit CLI",
+    "date": "2026-11-28",
+    "answers": {
+      "idea": "A CLI that tracks daily habits from the terminal",
+      "users": "Solo developers who want a fast daily check-in",
+      "problem": "Habit apps are slow and full of ads; people stop using them.",
+      "success": "A user can log a habit in under 10 seconds and see a weekly streak.",
+      "non_goals": "No cloud sync; no mobile app",
+      "constraints": "Python stdlib only, offline",
+      "risks": "Users forget to open the terminal",
+      "testing": "pytest passes; sample habit log runs end to end"
+    },
+    "summary": "A CLI that tracks daily habits from the terminal"
+  },
+  "design": {
+    "project": "Habit CLI",
+    "date": "2026-11-28",
+    "goals": [
+      "Solve this problem: Habit apps are slow and full of ads; people stop using them.",
+      "Deliver this outcome: A user can log a habit in under 10 seconds and see a weekly streak.",
+      "Ship a tested, documented, working tool — not a demo."
+    ],
+    "non_goals": [
+      "No cloud sync",
+      "no mobile app"
+    ],
+    "users": "Solo developers who want a fast daily check-in",
+    "problem": "Habit apps are slow and full of ads; people stop using them.",
+    "success": "A user can log a habit in under 10 seconds and see a weekly streak.",
+    "constraints": [
+      "Python stdlib only, offline"
+    ],
+    "architecture": {
+      "components": [
+        "CLI entrypoint",
+        "Core logic",
+        "Local storage",
+        "Tests"
+      ],
+      "data_flow": "User runs a CLI command -> core logic validates input -> local JSON/Markdown state is read or updated -> a human-readable report or file is produced.",
+      "files": [
+        "CLI entrypoint (argument parsing, exit codes)",
+        "Core module (pure logic, no I/O, unit-testable)",
+        "State file (JSON) + generated Markdown docs",
+        "Test suite (unit + end-to-end CLI tests)"
+      ]
+    },
+    "decisions": [
+      {
+        "decision": "Build offline-first with only the standard library where possible",
+        "rationale": "No install friction, no API keys, works anywhere.",
+        "alternatives": "Add third-party dependencies later only if a real gap appears."
+      },
+      {
+        "decision": "Store all project state in local JSON + Markdown files",
+        "rationale": "State is inspectable, versionable and survives any crash.",
+        "alternatives": "SQLite database (heavier, harder to inspect by hand)."
+      },
+      {
+        "decision": "Follow test-driven development: failing test first, then minimal code",
+        "rationale": "Catches regressions early and proves each task is really done.",
+        "alternatives": "Write tests after the code (risks untested paths)."
+      },
+      {
+        "decision": "Keep tasks bite-sized (roughly 15–60 minutes each)",
+        "rationale": "Small tasks are reviewable and easy to resume after a break.",
+        "alternatives": "Large tasks spanning a whole feature (hard to review)."
+      }
+    ],
+    "risks": [
+      {
+        "risk": "Users forget to open the terminal",
+        "mitigation": "Name it in the plan, add a test or a checklist item for it."
+      }
+    ],
+    "testing": "pytest passes; sample habit log runs end to end"
+  },
+  "tasks": [
+    {
+      "id": "T-01",
+      "title": "Project scaffolding",
+      "description": "Create the project layout, entrypoint and state file; verify the CLI prints help and exits 0. Project: A CLI that tracks daily habits from the terminal",
+      "files": [],
+      "depends_on": [],
+      "estimate_minutes": 30,
+      "status": "done",
+      "notes": ""
+    },
+    {
+      "id": "T-02",
+      "title": "Core data model and state handling",
+      "description": "Implement the data model and JSON load/save with validation; add unit tests for valid and invalid state. Project: A CLI that tracks daily habits from the terminal",
+      "files": [],
+      "depends_on": [
+        "T-01"
+      ],
+      "estimate_minutes": 45,
+      "status": "doing",
+      "notes": ""
+    },
+    {
+      "id": "T-03",
+      "title": "Main feature implementation",
+      "description": "Implement the core feature from the design doc, following the architecture and decisions recorded there. Project: A CLI that tracks daily habits from the terminal",
+      "files": [],
+      "depends_on": [
+        "T-02"
+      ],
+      "estimate_minutes": 60,
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "id": "T-04",
+      "title": "CLI commands and user-facing output",
+      "description": "Wire the core feature into CLI commands with clear output and non-zero exit codes on errors. Project: A CLI that tracks daily habits from the terminal",
+      "files": [],
+      "depends_on": [
+        "T-03"
+      ],
+      "estimate_minutes": 45,
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "id": "T-05",
+      "title": "Error handling and input validation",
+      "description": "Reject bad input with a clear message; never crash with a bare traceback on user error. Project: A CLI that tracks daily habits from the terminal",
+      "files": [],
+      "depends_on": [
+        "T-04"
+      ],
+      "estimate_minutes": 30,
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "id": "T-06",
+      "title": "Test suite (unit + end-to-end)",
+      "description": "Add unit tests for the core and an end-to-end test that runs the CLI on a sample project. Project: A CLI that tracks daily habits from the terminal",
+      "files": [],
+      "depends_on": [
+        "T-04"
+      ],
+      "estimate_minutes": 60,
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "id": "T-07",
+      "title": "Documentation and examples",
+      "description": "Write README usage + examples and ship a sample project fixture a new user can run. Project: A CLI that tracks daily habits from the terminal",
+      "files": [],
+      "depends_on": [
+        "T-05",
+        "T-06"
+      ],
+      "estimate_minutes": 30,
+      "status": "todo",
+      "notes": ""
+    },
+    {
+      "id": "T-08",
+      "title": "Review pass and release check",
+      "description": "Run the review checklist (security, tests, docs); fix every blocker before marking the project done. Project: A CLI that tracks daily habits from the terminal",
+      "files": [],
+      "depends_on": [
+        "T-07"
+      ],
+      "estimate_minutes": 30,
+      "status": "todo",
+      "notes": ""
+    }
+  ],
+  "review": {
+    "SEC-01": "pass",
+    "TEST-01": "pass"
+  },
+  "review_notes": {
+    "SEC-01": "grep found no secrets",
+    "TEST-01": "suite green on sample run"
+  },
+  "finished": false
+}

@@ -1,0 +1,10 @@
+{
+  "idea": "A CLI that tracks daily habits from the terminal",
+  "users": "Solo developers who want a fast daily check-in",
+  "problem": "Habit apps are slow and full of ads; people stop using them.",
+  "success": "A user can log a habit in under 10 seconds and see a weekly streak.",
+  "non_goals": "No cloud sync; no mobile app",
+  "constraints": "Python stdlib only, offline",
+  "risks": "Users forget to open the terminal",
+  "testing": "pytest passes; sample habit log runs end to end"
+}
